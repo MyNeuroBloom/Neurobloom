@@ -56,6 +56,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: relative;
         }
         .logo-area {
             display: flex;
@@ -86,7 +87,7 @@
         }
         .nav-links {
             display: flex;
-            gap: 1.6rem;
+            gap: 1.35rem;
             list-style: none;
             align-items: center;
         }
@@ -94,7 +95,7 @@
             text-decoration: none;
             color: var(--dark);
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             transition: color 0.25s;
         }
         .nav-links a:hover {
@@ -103,7 +104,7 @@
         .nav-btn {
             background: var(--primary);
             color: #FFFFFF !important;
-            padding: 0.65rem 1.4rem;
+            padding: 0.65rem 1.35rem;
             border-radius: 50px;
             transition: all 0.25s;
             box-shadow: 0 4px 14px rgba(91, 70, 244, 0.25);
@@ -111,6 +112,16 @@
         .nav-btn:hover {
             background: var(--primary-dark);
             transform: translateY(-1px);
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: var(--light);
+            border: 1px solid var(--border);
+            color: var(--dark);
+            font-size: 1.4rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 10px;
+            cursor: pointer;
         }
 
         /* Hero Section */
@@ -173,7 +184,7 @@
             box-shadow: 0 12px 24px rgba(91, 70, 244, 0.1);
         }
         .quick-card h4 {
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             color: var(--primary);
             margin-bottom: 0.35rem;
             display: flex;
@@ -221,12 +232,12 @@
             gap: 0.6rem;
             background: var(--whatsapp);
             color: #FFFFFF;
-            padding: 1rem 2.2rem;
+            padding: 0.95rem 2rem;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 1.02rem;
-            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.28);
+            font-size: 0.98rem;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.25);
             transition: all 0.25s ease;
             border: none;
             cursor: pointer;
@@ -250,6 +261,7 @@
             transition: all 0.25s ease;
             border: none;
             cursor: pointer;
+            font-family: inherit;
         }
         .btn-primary:hover {
             background: var(--primary-dark);
@@ -258,18 +270,64 @@
         .btn-secondary {
             background: var(--secondary);
             color: var(--dark);
-            padding: 1rem 2.4rem;
+            padding: 1rem 2.2rem;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 800;
-            font-size: 1.02rem;
+            font-size: 1rem;
             transition: all 0.25s ease;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             border: none;
             cursor: pointer;
+            font-family: inherit;
         }
         .btn-secondary:hover {
             filter: brightness(1.05);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+        .btn-warm {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #EA580C 0%, #D97706 100%);
+            color: #FFFFFF;
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.28);
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-warm:hover {
+            background: linear-gradient(135deg, #C2410C 0%, #B45309 100%);
             transform: translateY(-2px);
         }
 
@@ -281,7 +339,7 @@
         }
         .section-header {
             text-align: center;
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto 3.5rem auto;
         }
         .section-header h2 {
@@ -294,7 +352,7 @@
         }
         .section-header p {
             color: var(--gray);
-            font-size: 1.15rem;
+            font-size: 1.12rem;
         }
 
         /* Parent Section Styling */
@@ -355,13 +413,13 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            gap: 1.15rem;
         }
         .benefit-list li {
             display: flex;
             align-items: flex-start;
             gap: 0.9rem;
-            font-size: 1rem;
+            font-size: 0.98rem;
             color: var(--gray);
         }
         .check-badge {
@@ -378,7 +436,7 @@
             margin-top: 3px;
         }
 
-        /* Therapist Section (Dark Executive Theme) */
+        /* Therapist, Clinic & School Section (Dark Executive Theme) */
         .therapist-wrapper {
             background: var(--dark);
             color: #FFFFFF;
@@ -510,18 +568,159 @@
             margin-top: 0.2rem;
         }
 
-        /* Split Enrollment Section (Parent WhatsApp + Therapist Form) */
+        /* Pricing & Subscription Plans Section */
+        .parent-pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: stretch;
+        }
+        .pricing-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.6rem 2.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+        .pricing-card.featured {
+            border: 2px solid var(--primary);
+            box-shadow: 0 20px 45px rgba(91, 70, 244, 0.14);
+        }
+        .plan-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.35rem;
+        }
+        .price-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin: 0.9rem 0 0.4rem 0;
+            line-height: 1.15;
+        }
+        .price-display span {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray);
+        }
+        .price-sub {
+            font-size: 0.95rem;
+            color: var(--gray);
+            margin-bottom: 1.6rem;
+        }
+
+        /* Encouraging Financial Help Box (Dedicated Warm Sunrise Theme Only Here) */
+        .financial-help-banner {
+            margin-top: 2.2rem;
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            border: 2px solid #F59E0B;
+            border-radius: 24px;
+            padding: 2.6rem 2.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2.2rem;
+            flex-wrap: wrap;
+            box-shadow: 0 16px 36px rgba(245, 158, 11, 0.14);
+        }
+        .financial-help-content {
+            flex: 1 1 560px;
+        }
+        .financial-help-badge {
+            display: inline-block;
+            background: #FDE68A;
+            color: #92400E;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 0.38rem 0.95rem;
+            border-radius: 50px;
+            margin-bottom: 0.85rem;
+        }
+        .financial-help-banner h3 {
+            font-size: 1.55rem;
+            color: #78350F;
+            margin-bottom: 0.65rem;
+            line-height: 1.3;
+        }
+        .financial-help-banner p {
+            color: #92400E;
+            font-size: 1.02rem;
+            margin-bottom: 0;
+        }
+        .financial-help-action {
+            flex: 0 0 auto;
+        }
+
+        /* Institutional B2B Licensing Card (Placed After Financial Help) */
+        .institutional-plan-card {
+            margin-top: 2.2rem;
+            background: var(--dark);
+            color: #FFFFFF;
+            border-radius: 26px;
+            padding: 3.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 22px 48px rgba(22, 24, 38, 0.16);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .institutional-plan-card .plan-tag {
+            background: rgba(0, 201, 167, 0.16);
+            color: var(--secondary);
+        }
+        .institutional-plan-card h3 {
+            color: #FFFFFF;
+            font-size: 1.85rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.25;
+        }
+        .institutional-subtitle {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        .institutional-plan-card p {
+            color: #CBD5E1;
+            font-size: 0.98rem;
+            margin-bottom: 1.4rem;
+        }
+        .institutional-plan-card .benefit-list li {
+            color: #E2E8F0;
+        }
+
+        /* Split Enrollment Section (Smart Parent Form + Institutional Form) */
         .enroll-grid {
             display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
+            grid-template-columns: 1fr 1fr;
             gap: 2.5rem;
             align-items: stretch;
         }
-        .parent-enroll-card {
-            background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+        .parent-form-card {
+            background: #FFFFFF;
             border: 2px solid #C7D2FE;
             border-radius: 24px;
-            padding: 3rem 2.5rem;
+            padding: 2.8rem 2.4rem;
+            box-shadow: 0 20px 45px rgba(91, 70, 244, 0.08);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -530,29 +729,32 @@
             background: #FFFFFF;
             border: 1px solid var(--border);
             border-radius: 24px;
-            padding: 3rem 2.5rem;
+            padding: 2.8rem 2.4rem;
             box-shadow: 0 20px 45px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
         .form-group {
-            margin-bottom: 1.2rem;
+            margin-bottom: 1.1rem;
         }
         .form-group label {
             display: block;
             font-weight: 600;
             font-size: 0.9rem;
             color: var(--dark);
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.35rem;
         }
         .form-control {
             width: 100%;
-            padding: 0.85rem 1.1rem;
+            padding: 0.82rem 1.05rem;
             border: 1px solid var(--border);
             border-radius: 12px;
             font-size: 0.95rem;
             font-family: inherit;
             color: var(--dark);
             background: var(--light);
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, background 0.2s;
         }
         .form-control:focus {
             outline: none;
@@ -563,6 +765,89 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 1rem;
+        }
+        /* Warm Concession Checkbox Panel inside Parent Form */
+        .concession-check-box {
+            background: #FFFBEB;
+            border: 1.5px solid #F59E0B;
+            border-radius: 14px;
+            padding: 1rem 1.15rem;
+            margin: 1.1rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            transition: box-shadow 0.25s, background 0.25s;
+        }
+        .concession-check-box.highlight-active {
+            background: #FEF3C7;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+        }
+        .concession-check-box input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #EA580C;
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .concession-check-box label {
+            margin-bottom: 0;
+            cursor: pointer;
+            color: #78350F;
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+        .concession-check-box label small {
+            display: block;
+            color: #92400E;
+            font-weight: 400;
+            margin-top: 0.2rem;
+            font-size: 0.83rem;
+        }
+        .fee-summary-bar {
+            background: #F4F2FF;
+            border: 1px solid #DDD6FE;
+            border-radius: 12px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .fee-summary-bar span {
+            font-size: 0.88rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+        .fee-summary-bar strong {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+        }
+        .fee-summary-bar.concession-mode {
+            background: #FEF3C7;
+            border-color: #F59E0B;
+        }
+        .fee-summary-bar.concession-mode strong {
+            color: #B45309;
+        }
+        .or-divider {
+            text-align: center;
+            margin: 1.1rem 0 0.9rem 0;
+            font-size: 0.85rem;
+            color: var(--gray);
+            position: relative;
+        }
+        .or-divider::before,
+        .or-divider::after {
+            content: "";
+            display: inline-block;
+            width: 24%;
+            height: 1px;
+            background: var(--border);
+            vertical-align: middle;
+            margin: 0 0.6rem;
         }
 
         /* Legal & Compliance Boxes */
@@ -580,20 +865,51 @@
         }
         .legal-box h3 {
             color: var(--dark);
-            margin-bottom: 0.8rem;
-            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+            margin-top: 1.65rem;
+            font-size: 1.28rem;
             font-weight: 700;
         }
+        .legal-box h3:first-child {
+            margin-top: 0;
+        }
         .legal-box p, .legal-box ul {
-            margin-bottom: 1.1rem;
+            margin-bottom: 1.05rem;
             color: var(--gray);
-            font-size: 1rem;
+            font-size: 0.98rem;
         }
         .legal-box ul {
             padding-left: 1.5rem;
         }
         .legal-box li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
+        }
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        .credential-pill {
+            background: #FFFFFF;
+            border: 1px solid #C7D2FE;
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+        }
+        .credential-pill small {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+        .credential-pill strong {
+            font-size: 0.98rem;
+            color: var(--dark);
+            word-break: break-word;
         }
 
         /* Footer */
@@ -620,8 +936,9 @@
         }
         .footer-brand p {
             color: var(--gray-light);
-            max-width: 420px;
-            font-size: 0.95rem;
+            max-width: 440px;
+            font-size: 0.94rem;
+            margin-bottom: 0.6rem;
         }
         .footer-links h4 {
             color: #FFFFFF;
@@ -648,21 +965,39 @@
             margin: 0 auto;
             text-align: center;
             color: var(--gray-light);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
+            line-height: 1.6;
         }
 
         @media (max-width: 960px) {
-            .hero, .two-col-grid, .therapist-pain-grid, .therapist-solution-grid, .video-container, .learn-grid, .enroll-grid, .form-row {
+            .hero, .two-col-grid, .therapist-pain-grid, .therapist-solution-grid, .video-container, .learn-grid, .parent-pricing-grid, .institutional-plan-card, .enroll-grid, .form-row, .credentials-grid {
                 grid-template-columns: 1fr;
             }
-            .audience-wrapper, .therapist-wrapper, .learn-grid, .parent-enroll-card, .therapist-form-card {
+            .audience-wrapper, .therapist-wrapper, .learn-grid, .parent-form-card, .therapist-form-card, .legal-box, .financial-help-banner, .institutional-plan-card {
                 padding: 2.2rem 1.5rem;
             }
             .hero-content h1 {
                 font-size: 2.5rem;
             }
+            .mobile-menu-btn {
+                display: block;
+            }
             .nav-links {
                 display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #FFFFFF;
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .nav-links.active {
+                display: flex;
             }
             .footer-content {
                 grid-template-columns: 1fr;
@@ -683,13 +1018,15 @@
                     <span class="logo-sub">Understand. Support. Grow.</span>
                 </div>
             </a>
-            <ul class="nav-links">
-                <li><a href="#parents">For Parents</a></li>
-                <li><a href="#professionals">For Therapists</a></li>
-                <li><a href="#videos">Video Library</a></li>
-                <li><a href="#learn-section">Learn Hub</a></li>
-                <li><a href="#privacy">Privacy</a></li>
-                <li><a href="#enroll" class="nav-btn">Enroll Now</a></li>
+            <button class="mobile-menu-btn" aria-label="Toggle Menu" onclick="document.getElementById('mainNav').classList.toggle('active')">&#9776;</button>
+            <ul class="nav-links" id="mainNav">
+                <li><a href="#parents" onclick="document.getElementById('mainNav').classList.remove('active')">For Parents</a></li>
+                <li><a href="#professionals" onclick="document.getElementById('mainNav').classList.remove('active')">Clinics &amp; Schools</a></li>
+                <li><a href="#pricing" onclick="document.getElementById('mainNav').classList.remove('active')">Pricing</a></li>
+                <li><a href="#videos" onclick="document.getElementById('mainNav').classList.remove('active')">Videos</a></li>
+                <li><a href="#terms" onclick="document.getElementById('mainNav').classList.remove('active')">Terms &amp; Policies</a></li>
+                <li><a href="#contact" onclick="document.getElementById('mainNav').classList.remove('active')">Contact</a></li>
+                <li><a href="#enroll" class="nav-btn" onclick="document.getElementById('mainNav').classList.remove('active')">Enroll Now</a></li>
             </ul>
         </div>
     </header>
@@ -698,18 +1035,18 @@
     <section class="hero">
         <div class="hero-content">
             <span class="badge">Built on Years of Clinical Expertise</span>
-            <h1>Personalized Child Development &amp; <span>Clinical Therapy Platform.</span></h1>
-            <p>NeuroBloom brings together clinical assessments, over 200 video-guided therapy exercises, daily progress tracking, and a dedicated parent-therapist knowledge portal—empowering families at home and elevating clinical practices everywhere.</p>
+            <h1>Personalized Child Development &amp; <span>Home-Activity Platform.</span></h1>
+            <p>NeuroBloom brings together structured developmental assessments, over 200 video-guided home exercises, daily progress tracking, and a dedicated parent-educator knowledge portal—empowering families at home and supporting therapists, clinics, and schools everywhere.</p>
             
             <!-- Clickable Role Selectors -->
             <div class="audience-quick-cards">
                 <a href="#parents" class="quick-card">
                     <h4>I Am a Parent <span>&rarr;</span></h4>
-                    <p>See how guided daily video plans accelerate your child's developmental milestones at home.</p>
+                    <p>See how guided daily video plans support your child's developmental milestones at home.</p>
                 </a>
                 <a href="#professionals" class="quick-card">
-                    <h4>I Am a Therapist / Clinic <span>&rarr;</span></h4>
-                    <p>Discover how to extend your clinical reach, publish custom content, and enroll your practice.</p>
+                    <h4>Therapist, Clinic or School <span>&rarr;</span></h4>
+                    <p>Extend your clinical reach, publish custom programs, and partner with NeuroBloom.</p>
                 </a>
             </div>
         </div>
@@ -731,15 +1068,15 @@
             <div class="two-col-grid">
                 <div class="content-col">
                     <h3>Stop Guessing at Home. Start Practicing with Complete Confidence.</h3>
-                    <p>As a parent, you want to give your child every possible advantage. Yet once you leave the clinic, trying to remember how to perform exercises or wondering if your child is making real progress can feel overwhelming.</p>
-                    <p>Research and clinical experience show a simple truth: <strong>a child spends only 1 to 2 hours a week in a therapy clinic, and over 160 hours at home.</strong> What happens during those hours at home determines how quickly your child builds new skills.</p>
+                    <p>As a parent, you want to give your child every possible advantage. Yet once you leave the clinic, trying to remember how to perform exercises or wondering if your child is making steady progress can feel overwhelming.</p>
+                    <p>Research and clinical experience highlight a simple truth: <strong>a child spends only 1 to 2 hours a week in a therapy clinic, and over 160 hours at home.</strong> What happens during those hours at home shapes how steadily your child builds new skills.</p>
                     
                     <div class="highlight-callout">
-                        <h4>Why Your Child Achieves Faster Results with NeuroBloom:</h4>
-                        <p>The developing brain learns through consistent, structured repetition. By practicing 35 to 45 minutes of targeted, therapist-designed activities every day with clear video demonstrations, your child builds stronger neural connections—accelerating progress in attention, speech, sensory regulation, and motor skills.</p>
+                        <h4>Why Structured Daily Practice Works with NeuroBloom:</h4>
+                        <p>The developing brain learns through consistent, structured repetition. By practicing 35 to 45 minutes of targeted, therapist-designed activities every day with clear video demonstrations, your child builds stronger neural pathways—supporting progress in attention, communication, sensory regulation, and motor skills.</p>
                     </div>
 
-                    <p>Whether your child has a clinical diagnosis—such as <strong>Autism Spectrum Disorder (ASD), Sensory Processing Disorder (SPD), ADHD, Learning Disability (LD), Global Developmental Delay (GDD), Speech Delay, or Coordination Disorder</strong>—or you simply want a structured <strong>Skill Development Program</strong> for memory, focus, and coordination, NeuroBloom builds a personalized plan tailored to your child.</p>
+                    <p>Whether your child is receiving support for <strong>Autism Spectrum Disorder (ASD), Sensory Processing Disorder (SPD), ADHD, Learning Disability (LD), Global Developmental Delay (GDD), Speech Delay, or Coordination Disorder</strong>—or you simply want a structured <strong>Skill Development Program</strong> for memory, focus, and coordination, NeuroBloom builds a personalized daily plan tailored to your child.</p>
                 </div>
 
                 <div class="checklist-card">
@@ -751,7 +1088,7 @@
                         </li>
                         <li>
                             <span class="check-badge">&#10003;</span>
-                            <div><strong>Step-by-Step Video Demonstrations:</strong> Watch clear videos before every exercise so you know exactly how to guide, position, and support your child safely at home.</div>
+                            <div><strong>Step-by-Step Video Demonstrations:</strong> Watch clear videos before every exercise so you know how to guide, position, and support your child safely at home.</div>
                         </li>
                         <li>
                             <span class="check-badge">&#10003;</span>
@@ -763,12 +1100,12 @@
                         </li>
                         <li>
                             <span class="check-badge">&#10003;</span>
-                            <div><strong>Regularly Updated Learn Library &amp; Ask a Doctor:</strong> Read new parenting articles every week and submit your questions directly to experienced doctors for a personal response within 24 to 48 hours.</div>
+                            <div><strong>Regularly Updated Learn Library &amp; Ask an Expert:</strong> Read new parenting articles every week and submit your questions to experienced specialists for a personal response within 24 to 48 hours.</div>
                         </li>
                     </ul>
                     <div style="margin-top: 2.2rem;">
-                        <a href="https://wa.me/919136801368?text=Hello%2C%20I%20am%20a%20parent%20visiting%20www.myneurobloom.in%20and%20would%20like%20to%20enroll%20my%20child." target="_blank" rel="noopener" class="btn-whatsapp" style="width: 100%;">
-                            &#128172; Enroll as a Parent on WhatsApp
+                        <a href="#pricing" class="btn-primary" style="width: 100%;">
+                            View Parent Plans &amp; Financial Support &rarr;
                         </a>
                     </div>
                 </div>
@@ -776,66 +1113,66 @@
         </div>
     </section>
 
-    <!-- CLICKABLE SECTION 2: FOR CLINICAL PRACTITIONERS & THERAPISTS -->
+    <!-- CLICKABLE SECTION 2: FOR THERAPISTS, CLINICS & SCHOOLS -->
     <section id="professionals">
         <div class="section-header">
-            <span class="badge">For Occupational Therapists, Clinicians &amp; Centers</span>
-            <h2>Extend Your Clinical Impact Beyond the Therapy Room</h2>
-            <p>Eliminate home-program drop-offs, digitize your clinical workflows, and empower every family in your practice.</p>
+            <span class="badge">For Therapists, Clinics, Child Development Centers &amp; Schools</span>
+            <h2>Extend Your Clinical &amp; Educational Impact Beyond the Therapy Room</h2>
+            <p>Reduce home-program drop-offs, digitize your clinical and special-education workflows, and empower every family you serve.</p>
         </div>
 
         <div class="therapist-wrapper">
             <div style="max-width: 900px;">
-                <span class="badge" style="background: rgba(0, 201, 167, 0.15); color: var(--secondary);">Built by Clinicians, for Clinicians</span>
-                <h3>Your Expertise Transforms Lives in the Clinic. Don't Let the Other 166 Hours Hold Your Clients Back.</h3>
-                <p>Every week, you invest your clinical skill and energy into helping children regulate, focus, and achieve new developmental milestones. Yet even the most dedicated therapist faces three persistent barriers that slow down client outcomes:</p>
+                <span class="badge" style="background: rgba(0, 201, 167, 0.15); color: var(--secondary);">Built by Clinicians, for Clinicians &amp; Educators</span>
+                <h3>Your Expertise Transforms Lives in the Clinic and Classroom. Don't Let the Other 166 Hours Hold Children Back.</h3>
+                <p>Every week, therapists, clinics, and inclusive schools invest immense skill and care into helping children regulate, focus, and achieve new developmental milestones. Yet even the most dedicated teams face three persistent barriers that slow down outcomes:</p>
             </div>
 
             <!-- The Clinical Challenges -->
             <div class="therapist-pain-grid">
                 <div class="therapist-pain-card">
                     <h4>1. The 166-Hour Home Gap</h4>
-                    <p>A child attends therapy for 1 to 2 hours a week. Without structured daily sensory and motor reinforcement at home, children regress between sessions—forcing you to spend valuable clinic time re-regulating rather than advancing.</p>
+                    <p>A child attends therapy for only 1 to 2 hours a week. Without structured daily sensory and motor reinforcement at home, children often lose momentum between sessions—requiring valuable clinic time to re-regulate rather than advance.</p>
                 </div>
                 <div class="therapist-pain-card">
                     <h4>2. Forgotten Verbal Instructions</h4>
-                    <p>A brief 5-minute handover at the clinic door is not enough. Parents often forget proper hand placement, pacing, or sensory grading, leading to improper execution or abandoned home programs.</p>
+                    <p>A brief 5-minute handover at the clinic or school door is rarely enough. Parents can forget proper hand placement, pacing, or sensory grading, leading to inconsistent execution or paused home programs.</p>
                 </div>
                 <div class="therapist-pain-card">
                     <h4>3. Subjective Follow-Ups &amp; Admin Fatigue</h4>
-                    <p>Relying on parents' memory during review sessions leaves you without objective data. Meanwhile, writing repetitive home plans and answering the same questions drains hours of your clinical week.</p>
+                    <p>Relying solely on verbal recall during review meetings leaves teams without objective home data. Meanwhile, writing repetitive home plans and answering recurring questions drains hours of your week.</p>
                 </div>
             </div>
 
             <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 3rem;">
-                <h3>How NeuroBloom Elevates and Enhances Your Clinical Practice</h3>
-                <p>NeuroBloom acts as your clinic's digital companion—turning parents into confident, accurate co-therapists at home while giving you complete clinical control, custom publishing power, and real-time client telemetry.</p>
+                <h3>How NeuroBloom Elevates Your Clinic, Practice, or School</h3>
+                <p>NeuroBloom serves as your institution's digital companion—turning parents into confident, accurate partners at home while giving your team structured clinical workflows, custom publishing tools, and real-time student and client progress reports.</p>
 
                 <div class="therapist-solution-grid">
                     <div class="therapist-feature-box">
                         <h4>Structured Clinical Assessment Module</h4>
-                        <p>Conduct comprehensive baseline assessments and intake evaluations directly inside the platform. Map out diagnoses, sensory profiles, and primary concerns to generate tailored therapy programs in minutes instead of hours.</p>
+                        <p>Conduct comprehensive baseline assessments and intake evaluations directly inside the platform. Map out sensory profiles and primary developmental goals to build tailored home programs in minutes instead of hours.</p>
                     </div>
                     <div class="therapist-feature-box">
                         <h4>200+ Pre-Loaded Exercises + Add Your Own</h4>
-                        <p>Start immediately with over 200 evidence-based exercises across Sensory Regulation, Vestibular, Proprioceptive, Gross &amp; Fine Motor, and Cognitive domains. Want to prescribe your own signature methods? Easily upload and assign your own custom exercises and videos for your clinic's clients.</p>
+                        <p>Start immediately with over 200 evidence-based exercises across Sensory Regulation, Vestibular, Proprioceptive, Gross &amp; Fine Motor, and Cognitive domains. Easily upload and assign your clinic's or school's own custom exercises and videos.</p>
                     </div>
                     <div class="therapist-feature-box">
-                        <h4>Write &amp; Publish Articles to Your Clinic Users</h4>
-                        <p>Position yourself as the trusted authority for your families. Author your own clinical articles, home strategies, and educational guides inside the <strong>Learn Portal</strong> and publish them directly to the parents enrolled under your clinic.</p>
+                        <h4>Write &amp; Publish Articles to Your Families</h4>
+                        <p>Position your center or school as a trusted developmental authority. Author your own guides, sensory diets, and parenting articles inside the <strong>Learn Portal</strong> and publish them directly to families enrolled under your organization.</p>
                     </div>
                     <div class="therapist-feature-box">
                         <h4>Objective Home Telemetry &amp; Monthly Reports</h4>
-                        <p>Walk into every session prepared. View real-time data on how many days a family practiced, which exercises were completed independently versus with assistance, and review automated Weekly &amp; Monthly Progress Reports to refine your intervention plan with precision.</p>
+                        <p>Walk into every review session prepared. View real-time data on practice consistency, independence levels, and automated Weekly &amp; Monthly Progress Reports to refine every child's intervention plan with precision.</p>
                     </div>
                 </div>
 
                 <div style="margin-top: 3rem; background: rgba(255,255,255,0.06); padding: 2.2rem; border-radius: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
                     <div>
-                        <h4 style="font-size: 1.35rem; color: #FFFFFF; margin-bottom: 0.3rem;">Ready to Bring NeuroBloom to Your Clinic?</h4>
-                        <p style="margin-bottom: 0; color: #CBD5E1; font-size: 0.98rem;">Register your practice using our dedicated Clinical Practitioner Form below.</p>
+                        <h4 style="font-size: 1.35rem; color: #FFFFFF; margin-bottom: 0.3rem;">Ready to Bring NeuroBloom to Your Clinic, Practice, or School?</h4>
+                        <p style="margin-bottom: 0; color: #CBD5E1; font-size: 0.98rem;">Submit your organization details below for a demo and Direct Institutional Quotation.</p>
                     </div>
-                    <a href="#therapist-form-box" class="btn-secondary">Complete Therapist Enrollment Form &darr;</a>
+                    <a href="#therapist-form-box" class="btn-secondary">Request Institutional Quotation &darr;</a>
                 </div>
             </div>
         </div>
@@ -847,7 +1184,7 @@
             <div>
                 <span class="badge" style="background: rgba(255,255,255,0.15); color: #E0E7FF;">200+ Video-Guided Exercises</span>
                 <h2 style="font-size: 2.5rem; margin-bottom: 1.2rem; color: #FFFFFF; line-height: 1.2;">See Every Exercise in Action with Clinical Video Demonstrations</h2>
-                <p style="color: #CBD5E1; margin-bottom: 1.5rem; font-size: 1.1rem;">Written instructions alone cannot show the gentle rhythm of deep-pressure proprioceptive rolling or the exact setup of a vestibular swing activity. NeuroBloom includes high-definition video demonstrations so parents can replicate clinical techniques safely and accurately at home.</p>
+                <p style="color: #CBD5E1; margin-bottom: 1.5rem; font-size: 1.1rem;">Written instructions alone cannot show the gentle rhythm of deep-pressure proprioceptive rolling or the exact setup of a vestibular swing activity. NeuroBloom includes high-definition video demonstrations so parents can replicate structured techniques safely and accurately at home.</p>
                 <ul class="benefit-list" style="color: #E2E8F0;">
                     <li style="color: #E2E8F0;">
                         <span class="check-badge" style="background: var(--secondary); color: var(--dark);">&#10003;</span>
@@ -855,7 +1192,7 @@
                     </li>
                     <li style="color: #E2E8F0;">
                         <span class="check-badge" style="background: var(--secondary); color: var(--dark);">&#10003;</span>
-                        <div><strong>Continuous Additions &amp; Custom Uploads:</strong> Parents receive regular exercise updates, and therapists can add their own custom exercises for their clinic's families.</div>
+                        <div><strong>Continuous Additions &amp; Custom Uploads:</strong> Parents receive regular exercise updates, and partner therapists, clinics, and schools can upload custom exercises tailored to their families.</div>
                     </li>
                 </ul>
             </div>
@@ -873,13 +1210,13 @@
     <section id="learn-section">
         <div class="section-header">
             <span class="badge">The Learn Knowledge Hub</span>
-            <h2>Empowering Parents with Knowledge &amp; Giving Therapists a Publishing Voice</h2>
-            <p>A continuously updated library of practical parenting guides alongside clinic-authored educational resources.</p>
+            <h2>Empowering Parents with Knowledge &amp; Giving Clinicians a Publishing Voice</h2>
+            <p>A continuously updated library of practical parenting guides alongside clinic- and school-authored educational resources.</p>
         </div>
 
         <div class="learn-grid">
             <div>
-                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Curated Developmental Education + Custom Clinic Publishing</h3>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Curated Developmental Education + Custom Institutional Publishing</h3>
                 <p style="color: var(--gray); margin-bottom: 1.2rem;">When parents understand <em>why</em> a behavior happens, they respond with patience and clarity. Our in-app <strong>Learn Section</strong> delivers regular article updates organized into five intuitive pillars:</p>
                 
                 <div class="topic-pill-list">
@@ -888,12 +1225,12 @@
                     <div class="topic-pill">&#128161; What Actually Helps <span>Evidence-based practical strategies</span></div>
                     <div class="topic-pill">&#10084;&#65039; Your Role as a Parent <span>Building confidence &amp; co-regulation</span></div>
                     <div class="topic-pill">&#127891; School &amp; Real World <span>Classroom readiness &amp; social skills</span></div>
-                    <div class="topic-pill">&#9997;&#65039; Therapist-Authored Guides <span>Custom articles from your own clinic</span></div>
+                    <div class="topic-pill">&#9997;&#65039; Partner-Authored Guides <span>Custom articles from your own clinic or school</span></div>
                 </div>
 
                 <div class="highlight-callout" style="margin-top: 1.5rem;">
-                    <h4>Exclusive Feature for Enrolled Therapists:</h4>
-                    <p>Clinicians can write and publish their own articles, sensory diets, and parenting tips directly inside the app—making them immediately visible to the families registered under their clinic.</p>
+                    <h4>Exclusive Feature for Partner Therapists, Clinics &amp; Schools:</h4>
+                    <p>Clinicians and educators can author and publish their own articles, sensory diets, and parenting tips directly inside the app—making them immediately visible to the families enrolled under their center or school.</p>
                 </div>
             </div>
             <div style="text-align: center;">
@@ -902,128 +1239,368 @@
         </div>
     </section>
 
-    <!-- DEDICATED ENROLLMENT SECTION (Parent WhatsApp + Therapist Form) -->
-    <section id="enroll">
+    <!-- PRICING, FINANCIAL HELP & INSTITUTIONAL LICENSING SECTION -->
+    <section id="pricing">
         <div class="section-header">
-            <span class="badge">Get Started with NeuroBloom</span>
-            <h2>Enroll Today: Dedicated Pathways for Parents &amp; Clinicians</h2>
-            <p>Choose your role below to begin your journey with NeuroBloom.</p>
+            <span class="badge">Transparent Pricing &amp; Licensing</span>
+            <h2>Transparent Plans for Families &amp; Institutional Licensing for Clinics, Therapists &amp; Schools</h2>
+            <p>Every family plan includes full digital access to personalized daily routines, over 200 HD clinical demonstration videos in 4 languages, weekly and monthly progress reports, and the Learn Hub—all priced clearly in INR (&#8377;).</p>
         </div>
 
-        <div class="enroll-grid">
-            <!-- Left Column: Parent WhatsApp Enrollment -->
-            <div class="parent-enroll-card">
+        <!-- 1. Parent Standard Plans -->
+        <div class="parent-pricing-grid">
+            <!-- Parent Monthly Plan -->
+            <div class="pricing-card">
                 <div>
-                    <span class="badge" style="background: #FFFFFF;">For Parents &amp; Families</span>
-                    <h3 style="font-size: 1.9rem; margin-bottom: 1rem; color: var(--dark);">Parent Quick Enrollment via WhatsApp</h3>
-                    <p style="color: var(--gray); margin-bottom: 1.5rem;">Ready to start personalized daily therapy or skill development routines for your child? Connect with our NeuroBloom support team directly on WhatsApp for instant onboarding assistance.</p>
+                    <span class="plan-tag">Parent Plan &bull; Monthly</span>
+                    <h3>Parent Monthly Plan</h3>
+                    <div class="price-display">&#8377;1,000 <span>/ month</span></div>
+                    <p class="price-sub">Flexible month-to-month digital subscription to help families build consistent daily therapy routines at home.</p>
                     <ul class="benefit-list" style="margin-bottom: 2rem;">
                         <li>
                             <span class="check-badge">&#10003;</span>
-                            <div>Add up to 2 child profiles under a single parent account.</div>
+                            <div>Up to 2 child profiles under a single parent account</div>
                         </li>
                         <li>
                             <span class="check-badge">&#10003;</span>
-                            <div>Available in English, Hindi, Marathi, and Gujarati.</div>
+                            <div>Personalized daily therapy &amp; skill development routines</div>
                         </li>
                         <li>
                             <span class="check-badge">&#10003;</span>
-                            <div>Direct WhatsApp Helpline: <strong>+91 9136801368</strong></div>
+                            <div>200+ HD demonstration videos in English, Hindi, Marathi &amp; Gujarati</div>
+                        </li>
+                        <li>
+                            <span class="check-badge">&#10003;</span>
+                            <div>Weekly &amp; monthly progress reports + full Learn Hub access</div>
                         </li>
                     </ul>
                 </div>
-                <a href="https://wa.me/919136801368?text=Hello%2C%20I%20am%20a%20parent%20visiting%20www.myneurobloom.in%20and%20would%20like%20to%20enroll%20my%20child." target="_blank" rel="noopener" class="btn-whatsapp" style="width: 100%;">
-                    &#128172; Message on WhatsApp to Enroll (+91 9136801368)
-                </a>
+                <button type="button" class="btn-outline" style="width: 100%;" onclick="selectParentPlan('Monthly Plan (₹1,000/month)', false)">
+                    Start Monthly Plan (&#8377;1,000/mo)
+                </button>
             </div>
 
-            <!-- Right Column: Clinic & Therapist Enrollment Form -->
-            <div id="therapist-form-box" class="therapist-form-card">
-                <span class="badge">For Therapists &amp; Child Development Centers</span>
-                <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--dark);">Clinical Practitioner Enrollment Form</h3>
-                <p style="color: var(--gray); margin-bottom: 1.5rem; font-size: 0.95rem;">Complete the form below to set up your clinic's practitioner account, access the assessment &amp; 200+ exercise library, and publish custom content for your clients.</p>
+            <!-- Parent Annual Plan -->
+            <div class="pricing-card featured">
+                <div>
+                    <span class="plan-tag">Recommended &bull; Save &#8377;2,000/Year</span>
+                    <h3>Parent Annual Plan</h3>
+                    <div class="price-display">&#8377;10,000 <span>/ year</span></div>
+                    <p class="price-sub">12 months of uninterrupted digital developmental guidance and longitudinal milestone tracking.</p>
+                    <ul class="benefit-list" style="margin-bottom: 2rem;">
+                        <li>
+                            <span class="check-badge">&#10003;</span>
+                            <div>Includes every Monthly Plan feature for a full 12 months</div>
+                        </li>
+                        <li>
+                            <span class="check-badge">&#10003;</span>
+                            <div>Save &#8377;2,000 compared to month-to-month billing</div>
+                        </li>
+                        <li>
+                            <span class="check-badge">&#10003;</span>
+                            <div>Shareable weekly &amp; monthly clinical growth reports</div>
+                        </li>
+                        <li>
+                            <span class="check-badge">&#10003;</span>
+                            <div>Ask an Expert Q&amp;A plus all newly added videos and guides</div>
+                        </li>
+                    </ul>
+                </div>
+                <button type="button" class="btn-primary" style="width: 100%;" onclick="selectParentPlan('Annual Plan (₹10,000/year)', false)">
+                    Choose Annual Plan (&#8377;10,000/yr)
+                </button>
+            </div>
+        </div>
 
-                <form action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="38336ba9-0102-4b08-9098-ce0f7259c092">
-                    <input type="hidden" name="_subject" value="New NeuroBloom Therapist / Clinic Enrollment Request">
-                    <input type="hidden" name="_captcha" value="false">
+        <!-- 2. Encouraging Financial Help Box (Placed BEFORE Clinics, Therapists & Schools — Warm Sunrise Theme Only Here) -->
+        <div class="financial-help-banner">
+            <div class="financial-help-content">
+                <span class="financial-help-badge">&#10024; Encouraging Care &bull; One-Click 50% Fee Concession</span>
+                <h3>You Are Not Alone &mdash; Tap &ldquo;Need Help Financially&rdquo; for a 50% Fee Concession</h3>
+                <p>Every child deserves steady daily progress, and budget worries should never hold a family back from starting. If ongoing therapy costs feel heavy right now, simply select our one-click <strong>&ldquo;Need Help Financially&rdquo;</strong> option during enrollment or checkout to request a <strong>50% fee concession</strong> on standard parent plans&mdash;making support accessible at <strong>&#8377;500/month</strong> or <strong>&#8377;5,000/year</strong> after a quick, respectful review. There are no complicated steps&mdash;just a warm, private way for us to walk alongside your family.</p>
+            </div>
+            <div class="financial-help-action">
+                <button type="button" class="btn-warm" onclick="selectFinancialHelp()">
+                    &#129309; Need Help Financially &mdash; Request 50% Concession
+                </button>
+            </div>
+        </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="therapistName">Full Name &amp; Title *</label>
-                            <input type="text" id="therapistName" name="Therapist_Name" class="form-control" placeholder="e.g., Dr. Aditi Sharma" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="specialty">Clinical Specialty *</label>
-                            <select id="specialty" name="Specialty" class="form-control" required>
-                                <option value="">Select Specialty</option>
-                                <option value="Occupational Therapist">Occupational Therapist (OT)</option>
-                                <option value="Speech & Language Pathologist">Speech Therapist / SLP</option>
-                                <option value="Special Educator">Special Educator</option>
-                                <option value="Child Psychologist / Behavior Therapist">Child Psychologist / ABA</option>
-                                <option value="Physiotherapist">Pediatric Physiotherapist</option>
-                                <option value="Clinic / Center Director">Clinic / Center Director</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="clinicName">Clinic / Practice Name *</label>
-                            <input type="text" id="clinicName" name="Clinic_Name" class="form-control" placeholder="Enter your clinic or center name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="city">City &amp; State *</label>
-                            <input type="text" id="city" name="City" class="form-control" placeholder="e.g., Mumbai, Maharashtra" required>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="phone">Mobile / WhatsApp Number *</label>
-                            <input type="tel" id="phone" name="Phone_Number" class="form-control" placeholder="+91 98XXXXXXXX" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Professional Email Address *</label>
-                            <input type="email" id="email" name="Email" class="form-control" placeholder="you@example.com" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="clientCount">Approximate Number of Active Pediatric Clients</label>
-                        <select id="clientCount" name="Client_Volume" class="form-control">
-                            <option value="1 to 20 Clients">1 to 20 Clients</option>
-                            <option value="21 to 50 Clients">21 to 50 Clients</option>
-                            <option value="50+ Clients">50+ Clients (Multi-Therapist Center)</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">
-                        Submit Clinic &amp; Therapist Enrollment Request
-                    </button>
-                </form>
+        <!-- 3. Clinics, Therapists & Schools — Institutional & Volume-Based Licensing (B2B) -->
+        <div class="institutional-plan-card">
+            <div>
+                <span class="plan-tag">Clinics, Therapists &amp; Schools (B2B)</span>
+                <h3>Institutional &amp; Volume-Based Licensing</h3>
+                <div class="institutional-subtitle">Structured by Organization Size &amp; Active Seat Volume</div>
+                <p>Built for child development clinics, independent therapists, and inclusive or special education schools managing multiple families. Institutional licensing is issued via a <strong>Direct Institutional Quotation</strong> based on active child/student seat count and clinician accounts, and is billed under a formal B2B service agreement and official commercial invoice. Commercial terms remain private between NeuroBloom™ and the partnering organization.</p>
+                <a href="#therapist-form-box" class="btn-secondary">
+                    Request Direct Institutional Quotation &darr;
+                </a>
+            </div>
+            <div>
+                <ul class="benefit-list">
+                    <li>
+                        <span class="check-badge" style="background: rgba(0,201,167,0.2); color: var(--secondary);">&#10003;</span>
+                        <div><strong>Flexible Seat-Based Licensing:</strong> Scales smoothly from independent therapy practices to multi-therapist centers and full schools.</div>
+                    </li>
+                    <li>
+                        <span class="check-badge" style="background: rgba(0,201,167,0.2); color: var(--secondary);">&#10003;</span>
+                        <div><strong>Clinical Assessments &amp; Custom Videos:</strong> Run structured evaluations and upload your center's or school's own exercise videos.</div>
+                    </li>
+                    <li>
+                        <span class="check-badge" style="background: rgba(0,201,167,0.2); color: var(--secondary);">&#10003;</span>
+                        <div><strong>Private Learn Hub Publishing:</strong> Publish guides and home strategies directly to the families enrolled under your organization.</div>
+                    </li>
+                    <li>
+                        <span class="check-badge" style="background: rgba(0,201,167,0.2); color: var(--secondary);">&#10003;</span>
+                        <div><strong>Formal B2B Billing:</strong> Transparent quotation, official invoice, and dedicated institutional onboarding support.</div>
+                    </li>
+                </ul>
             </div>
         </div>
     </section>
 
-    <!-- PRIVACY POLICY SECTION (Google Play Compliant) -->
-    <section id="privacy">
+    <!-- DEDICATED ENROLLMENT SECTION (Option B: Smart One-Click Parent Form + Institutional Form) -->
+    <section id="enroll">
+        <div class="section-header">
+            <span class="badge">Get Started with NeuroBloom</span>
+            <h2>Enroll Today: Dedicated Pathways for Families, Clinics, Therapists &amp; Schools</h2>
+            <p>Submit your enrollment or institutional quotation request directly below—our team will respond promptly with your onboarding and payment link.</p>
+        </div>
+
+        <div class="enroll-grid">
+            <!-- Left Column: Smart One-Click Parent Enrollment Form + WhatsApp Option -->
+            <div id="parent-form-box" class="parent-form-card">
+                <div>
+                    <span class="badge">For Parents &amp; Families</span>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 0.45rem; color: var(--dark);">Parent Enrollment &amp; Plan Request</h3>
+                    <p style="color: var(--gray); margin-bottom: 1.4rem; font-size: 0.94rem;">Choose your plan below (or tap &ldquo;Need Help Financially&rdquo; for the 50% concession). Submit to receive your onboarding details and secure payment link.</p>
+
+                    <form action="https://formsubmit.co/support@myneurobloom.in" method="POST" id="parentEnrollForm">
+                        <input type="hidden" name="_subject" id="parentFormSubject" value="New NeuroBloom Parent Enrollment Request">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="Applicable_Fee_Summary" id="hiddenFeeSummary" value="₹1,000 / month (Standard Monthly Plan)">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="parentName">Parent / Caregiver Full Name *</label>
+                                <input type="text" id="parentName" name="Parent_Name" class="form-control" placeholder="e.g., Priya Kulkarni" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="parentPhone">Mobile / WhatsApp Number *</label>
+                                <input type="tel" id="parentPhone" name="Phone_Number" class="form-control" placeholder="+91 98XXXXXXXX" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="parentEmail">Email Address *</label>
+                                <input type="email" id="parentEmail" name="Email" class="form-control" placeholder="you@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="parentLang">Preferred App Language *</label>
+                                <select id="parentLang" name="Preferred_Language" class="form-control" required>
+                                    <option value="English">English</option>
+                                    <option value="Hindi">Hindi (हिन्दी)</option>
+                                    <option value="Marathi">Marathi (मराठी)</option>
+                                    <option value="Gujarati">Gujarati (ગુજરાતી)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="parentPlan">Select Parent Subscription Plan *</label>
+                            <select id="parentPlan" name="Selected_Plan" class="form-control" onchange="updateParentFeeSummary()" required>
+                                <option value="Monthly Plan (₹1,000/month)">Parent Monthly Plan &mdash; &#8377;1,000 / month</option>
+                                <option value="Annual Plan (₹10,000/year)">Parent Annual Plan &mdash; &#8377;10,000 / year (Save &#8377;2,000)</option>
+                            </select>
+                        </div>
+
+                        <!-- One-Click Financial Help Checkbox -->
+                        <div class="concession-check-box" id="concessionBoxWrapper">
+                            <input type="checkbox" id="needFinancialHelp" name="Need_Help_Financially_50_Percent_Concession" value="Yes - Requested 50% Fee Concession" onchange="updateParentFeeSummary()">
+                            <label for="needFinancialHelp">
+                                <strong>Need Help Financially &mdash; Request 50% Fee Concession</strong>
+                                <small>Tick this box to apply for our 50% parent concession (&#8377;500/month or &#8377;5,000/year upon brief, private review).</small>
+                            </label>
+                        </div>
+
+                        <!-- Dynamic Fee Summary -->
+                        <div class="fee-summary-bar" id="feeSummaryBar">
+                            <span id="feeSummaryLabel">Selected Plan Fee:</span>
+                            <strong id="feeSummaryAmount">&#8377;1,000 / month</strong>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%;" id="parentSubmitBtn">
+                            Submit Parent Enrollment Request
+                        </button>
+                    </form>
+                </div>
+
+                <div>
+                    <div class="or-divider">or chat directly with us</div>
+                    <a href="https://wa.me/919136801368?text=Hello%2C%20I%20am%20a%20parent%20visiting%20www.myneurobloom.in%20and%20would%20like%20to%20enroll%20my%20child." target="_blank" rel="noopener" class="btn-whatsapp" style="width: 100%;">
+                        &#128172; Quick Enroll on WhatsApp (+91 9136801368)
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: Clinics, Therapists & Schools Institutional Form -->
+            <div id="therapist-form-box" class="therapist-form-card">
+                <div>
+                    <span class="badge">For Clinics, Therapists &amp; Schools (B2B)</span>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 0.45rem; color: var(--dark);">Institutional Licensing Request Form</h3>
+                    <p style="color: var(--gray); margin-bottom: 1.4rem; font-size: 0.94rem;">Request a Direct Institutional Quotation structured around your active child/student seat volume, clinician accounts, and assessment needs.</p>
+
+                    <form action="https://formsubmit.co/support@myneurobloom.in" method="POST">
+                        <input type="hidden" name="_subject" value="New NeuroBloom Institutional Licensing Request (Clinic / Therapist / School)">
+                        <input type="hidden" name="_captcha" value="false">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="therapistName">Full Name &amp; Title *</label>
+                                <input type="text" id="therapistName" name="Full_Name" class="form-control" placeholder="e.g., Dr. Aditi Sharma" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="specialty">Role / Organization Type *</label>
+                                <select id="specialty" name="Organization_Type" class="form-control" required>
+                                    <option value="">Select Role or Organization</option>
+                                    <option value="Occupational Therapist">Occupational Therapist (OT)</option>
+                                    <option value="Speech & Language Pathologist">Speech Therapist / SLP</option>
+                                    <option value="Special Educator">Special Educator</option>
+                                    <option value="Child Psychologist / Behavior Therapist">Child Psychologist / ABA</option>
+                                    <option value="Pediatric Physiotherapist">Pediatric Physiotherapist</option>
+                                    <option value="Clinic / Child Development Center">Clinic / Child Development Center</option>
+                                    <option value="School / Special Education Institution">School / Special Education Institution</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="clinicName">Clinic, Practice, or School Name *</label>
+                                <input type="text" id="clinicName" name="Organization_Name" class="form-control" placeholder="Enter your clinic, center, or school name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City &amp; State *</label>
+                                <input type="text" id="city" name="City" class="form-control" placeholder="e.g., Thane / Mumbai, Maharashtra" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Mobile / WhatsApp Number *</label>
+                                <input type="tel" id="phone" name="Phone_Number" class="form-control" placeholder="+91 98XXXXXXXX" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Official Email Address *</label>
+                                <input type="email" id="email" name="Email" class="form-control" placeholder="you@organization.in" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clientCount">Estimated Active Seat Volume (Children / Students)</label>
+                            <select id="clientCount" name="Estimated_Seat_Volume" class="form-control">
+                                <option value="1 to 20 Seats">1 to 20 Active Seats</option>
+                                <option value="21 to 50 Seats">21 to 50 Active Seats</option>
+                                <option value="51 to 150 Seats">51 to 150 Active Seats (Multi-Therapist Center / School Wing)</option>
+                                <option value="150+ Seats">150+ Active Seats (Full School / Large Institution)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.6rem;">
+                            Request Direct Institutional Quotation
+                        </button>
+                    </form>
+                </div>
+                <p style="font-size: 0.84rem; color: var(--gray); margin-top: 1.2rem; text-align: center;">
+                    B2B licensing is billed via formal quotation and official commercial invoice. Inquiries go directly to <strong>support@myneurobloom.in</strong>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TERMS & CONDITIONS SECTION (Payment Gateway KYC Compliant) -->
+    <section id="terms">
         <div class="legal-container">
             <div class="section-header" style="margin-bottom: 2.5rem;">
-                <h2>Privacy Policy</h2>
-                <p>Effective Date: November 2026 | Strict protection for family and clinical data.</p>
+                <h2>Terms &amp; Conditions</h2>
+                <p>Effective Date: December 2026 | Governing access, subscriptions, and payments on NeuroBloom™.</p>
+            </div>
+            <div class="legal-box">
+                <h3>1. Registered Business Entity &amp; Scope</h3>
+                <p>These Terms &amp; Conditions (&ldquo;Terms&rdquo;) govern access to and use of the NeuroBloom™ website (<strong>www.myneurobloom.in</strong>) and mobile application, owned and operated by <strong>NeuroBloom™</strong> (Sole Proprietorship of <strong>Bhagyashri Chirag Gandhi</strong>), with its registered office at <strong>102, 1st Floor, Bangshree Tower, Daji Ramchandra Road, Thane, Maharashtra – 400601, India</strong>. NeuroBloom™ is registered under MSME (Udyam Registration No.: <strong>UDYAM-MH-33-0846626</strong>) and the Maharashtra Shops and Establishments Act (Gumasta Registration No.: <strong>2610200321728126</strong>). By creating an account, subscribing, or completing a payment on NeuroBloom™, you agree to these Terms.</p>
+
+                <h3>2. Digital Platform Description &amp; Educational Notice</h3>
+                <p>NeuroBloom™ is a digital child-development, parent-education, and home-activity companion software platform designed for families, therapists, clinics, and schools. Activities, articles, and Q&amp;A guidance available on NeuroBloom™ support structured home practice and skill development; they do not constitute emergency medical care, medical prescriptions, or a formal in-person clinical diagnosis.</p>
+
+                <h3>3. Transparent Pricing, Parent Fee Concession &amp; Institutional Licensing</h3>
+                <ul>
+                    <li><strong>Standard Parent Subscriptions (INR):</strong> Individual family subscriptions are priced at <strong>&#8377;1,000 per month</strong> (Monthly Plan) or <strong>&#8377;10,000 per year</strong> (Annual Plan), covering up to two (2) child profiles under one parent account.</li>
+                    <li><strong>One-Click Financial Fee Concession (50% Discount Tier):</strong> Parents who select the one-click <strong>&ldquo;Need Help Financially&rdquo;</strong> option during enrollment or checkout may apply for a <strong>50% fee concession</strong> on standard parent plans (<strong>&#8377;500 per month</strong> or <strong>&#8377;5,000 per year</strong>). Concession approvals are granted at NeuroBloom™'s discretion after a brief eligibility review, and all applicant details are kept strictly private.</li>
+                    <li><strong>Institutional &amp; Volume-Based Licensing (Clinics, Therapists &amp; Schools):</strong> Multi-user B2B plans for clinics, independent practitioners, and schools are offered on a <strong>seat-based and volume-based licensing model</strong>. Fee schedules are shared directly through an official written quotation and billed via formal commercial invoice under a standard B2B service agreement; specific commercial terms remain private between the contracting parties.</li>
+                    <li><strong>Secure Online Payments &amp; Taxes:</strong> Online payments are processed in Indian Rupees (INR) via RBI-authorized, PCI-DSS compliant third-party payment gateways supporting UPI, Credit/Debit Cards, and Net Banking. Applicable taxes, if any, are displayed clearly prior to payment confirmation.</li>
+                </ul>
+
+                <h3>4. Digital Delivery &amp; Activation Policy (No Physical Shipping)</h3>
+                <p>NeuroBloom™ provides digital software access and online content only; no physical goods are shipped or couriered. Upon successful payment verification, subscription access is activated electronically on the registered account—typically immediately, and within a maximum of 24 hours.</p>
+
+                <h3>5. Permitted Use &amp; Intellectual Property</h3>
+                <p>All demonstration videos, assessment templates, articles, brand marks, and software features on NeuroBloom™ belong to NeuroBloom™ (or its authorized clinician contributors). Active subscriptions grant a personal, non-transferable license for household or authorized institutional use. Screen-recording, copying, reselling, or unauthorized sharing of account credentials is prohibited.</p>
+
+                <h3>6. Account Integrity &amp; Limitation of Liability</h3>
+                <p>NeuroBloom™ reserves the right to suspend accounts involved in unauthorized redistribution, payment fraud, or violation of these Terms. To the fullest extent permitted by applicable law, NeuroBloom™ shall not be liable for indirect, incidental, or consequential damages arising from platform use.</p>
+
+                <h3>7. Governing Law &amp; Jurisdiction</h3>
+                <p>These Terms are governed by and construed in accordance with the laws of India, with exclusive jurisdiction vested in the competent courts of <strong>Thane, Maharashtra, India</strong>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CANCELLATION & REFUND POLICY SECTION (Payment Gateway KYC Compliant) -->
+    <section id="refund-policy" style="padding-top: 0;">
+        <div class="legal-container">
+            <div class="section-header" style="margin-bottom: 2.5rem;">
+                <h2>Cancellation &amp; Refund Policy</h2>
+                <p>Effective Date: December 2026 | Clear guidelines for subscription cancellations and refunds.</p>
+            </div>
+            <div class="legal-box">
+                <h3>1. Cancellation of Renewal</h3>
+                <p>Users may cancel upcoming subscription renewals anytime before the next billing date via the in-app <strong>Profile</strong> section, by emailing <strong>support@myneurobloom.in</strong>, or by messaging <strong>+91 9136801368</strong> on WhatsApp. Access remains active until the end of the current paid billing period, with no further charges.</p>
+
+                <h3>2. Refund Eligibility</h3>
+                <ul>
+                    <li><strong>Duplicate or Failed Payments:</strong> If an account is debited twice for the same plan or charged for a failed transaction where access was not activated, a full refund of the duplicate or failed charge is issued upon verification.</li>
+                    <li><strong>Activated Digital Subscriptions:</strong> Because NeuroBloom™ provides immediate digital access to personalized plans, assessments, and over 200 proprietary demonstration videos, active subscription fees (Monthly, Annual, or 50% Fee Concession plans) are generally non-refundable once accessed.</li>
+                    <li><strong>Billing Errors or Technical Issues:</strong> If a verified technical error prevents platform access or an unintended charge occurs, please write to <strong>support@myneurobloom.in</strong> within <strong>7 calendar days</strong> of the transaction date with your registered contact details and payment reference ID.</li>
+                    <li><strong>Institutional B2B Licenses:</strong> Cancellations and refunds for clinics, therapists, and schools follow the terms of their signed B2B service agreement.</li>
+                </ul>
+
+                <h3>3. Refund Processing Timeline</h3>
+                <p>Approved refunds are credited back to the <strong>original payment method</strong> (UPI, Credit/Debit Card, or Net Banking) within <strong>5 to 7 business days</strong>, subject to standard bank and payment gateway settlement timelines.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRIVACY POLICY & GRIEVANCE REDRESSAL SECTION -->
+    <section id="privacy" style="padding-top: 0;">
+        <div class="legal-container">
+            <div class="section-header" style="margin-bottom: 2.5rem;">
+                <h2>Privacy Policy &amp; Grievance Redressal</h2>
+                <p>Effective Date: December 2026 | Protecting family, payment, and institutional data.</p>
             </div>
             <div class="legal-box">
                 <h3>1. Information We Collect</h3>
-                <p>NeuroBloom collects account registration details (Full Name, Email Address, Mobile Phone Number), child profile details (Child's Name, Date of Birth, Program Type, selected Diagnoses, and targeted Skill Areas), and daily activity completion logs to generate individualized developmental plans and progress reports.</p>
+                <p>NeuroBloom™ collects account registration details (Full Name, Email Address, Mobile Phone Number), child profile details (Child's Name, Date of Birth, Program Type, and selected developmental focus areas), financial concession status (if applied), and daily activity logs used strictly to generate personalized routines and progress reports.</p>
                 
                 <h3>2. How We Use Your Information</h3>
-                <p>Your information is used strictly to deliver personalized therapy and skill development programs, track weekly and monthly developmental milestones, facilitate Q&amp;A responses from clinical experts, and allow authorized therapists to monitor progress for clients enrolled under their clinic.</p>
+                <p>Your information is used solely to deliver personalized developmental routines, process subscription activations and financial concession requests, generate weekly and monthly progress reports, facilitate specialist Q&amp;A responses, and allow authorized partner therapists, clinics, or schools to monitor progress for families enrolled with them.</p>
                 
-                <h3>3. Data Protection &amp; Confidentiality</h3>
-                <p>We implement industry-standard encryption, secure cloud storage, and strict access controls to protect personal and health-related records against unauthorized access, alteration, or disclosure. We never sell personal or child developmental data to third-party advertisers.</p>
+                <h3>3. Payment Data Security &amp; Privacy</h3>
+                <p>All online transactions are processed through PCI-DSS compliant third-party payment gateways; NeuroBloom™ does not store full debit/credit card numbers, CVV codes, or UPI PINs on its servers. Personal, child, and financial-concession records are protected with encryption and strict access controls, and are not sold or rented to third-party advertisers.</p>
 
-                <h3>4. Privacy Inquiries</h3>
-                <p>For any questions regarding data privacy or security compliance, please email us at <strong>myneurobloomsupport@gmail.com</strong> or message our official WhatsApp Helpline at <strong>+91 9136801368</strong>.</p>
+                <h3>4. Grievance Officer &amp; Privacy Contact</h3>
+                <p>For questions regarding data privacy, payment security, or grievance redressal, please contact <strong>Bhagyashri Chirag Gandhi (Proprietor, NeuroBloom™)</strong> at <strong>support@myneurobloom.in</strong> or via phone/WhatsApp at <strong>+91 9136801368</strong> (responses typically within 24&ndash;48 business hours).</p>
             </div>
         </div>
     </section>
@@ -1033,32 +1610,61 @@
         <div class="legal-container">
             <div class="section-header" style="margin-bottom: 2.5rem;">
                 <h2>Account Deletion Instructions</h2>
-                <p>Clear, simple steps to request permanent removal of your NeuroBloom account and data.</p>
+                <p>Simple steps to permanently remove your NeuroBloom™ account and associated records.</p>
             </div>
             <div class="legal-box">
                 <h3>How to Delete Your Account &amp; Associated Data</h3>
-                <p>Users have complete control over their personal and child profile records and may request permanent account deletion at any time through any of the following methods:</p>
+                <p>You remain in control of your personal and child profile records and may request permanent account deletion at any time using any of the options below:</p>
                 <ul>
-                    <li><strong>Method 1 — In-App Account Deletion:</strong> Log in to the NeuroBloom mobile app, tap on the <strong>Profile</strong> tab at the bottom right, select <strong>Delete Account</strong>, and confirm your deletion request.</li>
-                    <li><strong>Method 2 — Email Request:</strong> Send an email from your registered email address to <strong>myneurobloomsupport@gmail.com</strong> with the subject line <em>"Request for NeuroBloom Account Deletion"</em>.</li>
-                    <li><strong>Method 3 — WhatsApp Helpline Request:</strong> Send a WhatsApp message from your registered mobile number to <strong>+91 9136801368</strong> with the text <em>"Request for NeuroBloom Account Deletion"</em>.</li>
+                    <li><strong>Method 1 &mdash; In-App Account Deletion:</strong> Sign in to the NeuroBloom mobile app, tap the <strong>Profile</strong> tab at the bottom right, choose <strong>Delete Account</strong>, and confirm your request.</li>
+                    <li><strong>Method 2 &mdash; Email Request:</strong> Email <strong>support@myneurobloom.in</strong> from your registered email address with the subject line <em>&ldquo;Request for NeuroBloom Account Deletion&rdquo;</em>.</li>
+                    <li><strong>Method 3 &mdash; WhatsApp Helpline Request:</strong> Send a WhatsApp message from your registered mobile number to <strong>+91 9136801368</strong> with the text <em>&ldquo;Request for NeuroBloom Account Deletion&rdquo;</em>.</li>
                 </ul>
-                <p><strong>Data Deletion &amp; Retention Policy:</strong> Once your deletion request is confirmed, your user account, child profiles, diagnostic selections, activity logs, and progress reports are permanently deleted from our active databases within 14 business days.</p>
+                <p><strong>Data Deletion &amp; Retention Policy:</strong> Once verified, your user account, child profiles, developmental selections, activity logs, and progress reports are permanently removed from active databases within <strong>14 business days</strong> (retaining only minimal billing/invoice data where legally required under Indian tax or accounting laws).</p>
             </div>
         </div>
     </section>
 
-    <!-- CONTACT SECTION -->
+    <!-- OFFICIAL CONTACT & BUSINESS CREDENTIALS SECTION -->
     <section id="contact" style="padding-top: 0;">
         <div class="legal-container">
             <div class="legal-box" style="text-align: center; background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);">
-                <h3 style="font-size: 1.75rem; margin-bottom: 0.8rem;">Official Contact Details</h3>
-                <p style="margin-bottom: 0.5rem; color: var(--dark);"><strong>WhatsApp Helpline:</strong> +91 9136801368</p>
-                <p style="margin-bottom: 0.5rem; color: var(--dark);"><strong>Official Support Email:</strong> myneurobloomsupport@gmail.com</p>
-                <p style="margin-bottom: 1.2rem; color: var(--dark);"><strong>Official Website:</strong> www.myneurobloom.in</p>
-                <a href="https://wa.me/919136801368?text=Hello%2C%20I%20have%20a%20question%20regarding%20the%20NeuroBloom%20app." target="_blank" rel="noopener" class="btn-whatsapp">
-                    &#128172; Chat on WhatsApp (+91 9136801368)
-                </a>
+                <span class="badge" style="background: #FFFFFF; margin-bottom: 0.9rem;">Official Business &amp; Support Details</span>
+                <h3 style="font-size: 1.8rem; margin-bottom: 0.6rem; margin-top: 0;">Contact NeuroBloom™</h3>
+                <p style="margin-bottom: 1.2rem; color: var(--gray);">Reach our team for parent onboarding, 50% financial concession requests, B2B institutional quotations, or billing support.</p>
+
+                <div class="credentials-grid">
+                    <div class="credential-pill">
+                        <small>Legal Entity &amp; Grievance Officer</small>
+                        <strong>NeuroBloom™ (Bhagyashri Chirag Gandhi &mdash; Sole Proprietorship)</strong>
+                    </div>
+                    <div class="credential-pill">
+                        <small>Registered Office Address</small>
+                        <strong>102, 1st Floor, Bangshree Tower, Daji Ramchandra Road, Thane, Maharashtra &ndash; 400601, India</strong>
+                    </div>
+                    <div class="credential-pill">
+                        <small>MSME (Udyam) Registration No.</small>
+                        <strong>UDYAM-MH-33-0846626</strong>
+                    </div>
+                    <div class="credential-pill">
+                        <small>Maharashtra Shops &amp; Est. (Gumasta) No.</small>
+                        <strong>2610200321728126</strong>
+                    </div>
+                    <div class="credential-pill">
+                        <small>Official Support &amp; Grievance Email</small>
+                        <strong><a href="mailto:support@myneurobloom.in" style="color: var(--primary); text-decoration: none;">support@myneurobloom.in</a></strong>
+                    </div>
+                    <div class="credential-pill">
+                        <small>Support Phone / WhatsApp &amp; Website</small>
+                        <strong>+91 9136801368 &bull; www.myneurobloom.in</strong>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <a href="https://wa.me/919136801368?text=Hello%2C%20I%20have%20a%20question%20regarding%20the%20NeuroBloom%20platform." target="_blank" rel="noopener" class="btn-whatsapp">
+                        &#128172; Chat with Support on WhatsApp (+91 9136801368)
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -1068,13 +1674,18 @@
         <div class="footer-content">
             <div class="footer-brand">
                 <h2>NeuroBloom™</h2>
-                <p>Understand. Support. Grow. Built from years of clinical occupational therapy expertise—supporting your efforts, because progress begins with you.</p>
+                <p>Understand. Support. Grow. Built from years of clinical occupational therapy expertise—supporting families at home and empowering therapists, clinics, and schools.</p>
+                <p style="font-size: 0.84rem; color: #94A3B8; margin-top: 0.8rem;">
+                    MSME (Udyam): UDYAM-MH-33-0846626 &nbsp;|&nbsp; Gumasta: 2610200321728126<br>
+                    Support: support@myneurobloom.in &nbsp;|&nbsp; +91 9136801368
+                </p>
             </div>
             <div class="footer-links">
                 <h4>Explore Platform</h4>
                 <ul>
                     <li><a href="#parents">For Parents</a></li>
-                    <li><a href="#professionals">For Therapists</a></li>
+                    <li><a href="#professionals">Clinics, Therapists &amp; Schools</a></li>
+                    <li><a href="#pricing">Pricing &amp; Financial Support</a></li>
                     <li><a href="#videos">Video Exercise Library</a></li>
                     <li><a href="#learn-section">Learn Knowledge Hub</a></li>
                 </ul>
@@ -1082,16 +1693,88 @@
             <div class="footer-links">
                 <h4>Legal &amp; Support</h4>
                 <ul>
-                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms &amp; Conditions</a></li>
+                    <li><a href="#refund-policy">Cancellation &amp; Refund Policy</a></li>
+                    <li><a href="#privacy">Privacy Policy &amp; Grievance</a></li>
                     <li><a href="#deletion">Account Deletion</a></li>
-                    <li><a href="#contact">Contact Support</a></li>
+                    <li><a href="#contact">Contact &amp; Credentials</a></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 NeuroBloom™ (www.myneurobloom.in). All rights reserved.</p>
+            <p>&copy; 2026 NeuroBloom™ (www.myneurobloom.in). Operated by Bhagyashri Chirag Gandhi (Sole Proprietorship). All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- Interactive Script for Smart One-Click Parent Plan & Financial Help Selection -->
+    <script>
+        function updateParentFeeSummary() {
+            var planSelect = document.getElementById('parentPlan');
+            var concessionCheck = document.getElementById('needFinancialHelp');
+            var summaryBar = document.getElementById('feeSummaryBar');
+            var summaryLabel = document.getElementById('feeSummaryLabel');
+            var summaryAmount = document.getElementById('feeSummaryAmount');
+            var hiddenSummary = document.getElementById('hiddenFeeSummary');
+            var formSubject = document.getElementById('parentFormSubject');
+            var boxWrapper = document.getElementById('concessionBoxWrapper');
+
+            var isAnnual = planSelect.value.indexOf('Annual') !== -1;
+            var isConcession = concessionCheck.checked;
+
+            if (isConcession) {
+                summaryBar.classList.add('concession-mode');
+                boxWrapper.classList.add('highlight-active');
+                summaryLabel.textContent = '50% Concession Request Fee:';
+                if (isAnnual) {
+                    summaryAmount.textContent = '₹5,000 / year (upon approval)';
+                    hiddenSummary.value = '₹5,000 / year (Annual Plan with 50% Financial Concession Request)';
+                } else {
+                    summaryAmount.textContent = '₹500 / month (upon approval)';
+                    hiddenSummary.value = '₹500 / month (Monthly Plan with 50% Financial Concession Request)';
+                }
+                formSubject.value = 'New NeuroBloom Parent Enrollment + 50% Financial Concession Request';
+            } else {
+                summaryBar.classList.remove('concession-mode');
+                boxWrapper.classList.remove('highlight-active');
+                summaryLabel.textContent = 'Selected Plan Fee:';
+                if (isAnnual) {
+                    summaryAmount.textContent = '₹10,000 / year';
+                    hiddenSummary.value = '₹10,000 / year (Standard Annual Plan)';
+                } else {
+                    summaryAmount.textContent = '₹1,000 / month';
+                    hiddenSummary.value = '₹1,000 / month (Standard Monthly Plan)';
+                }
+                formSubject.value = 'New NeuroBloom Parent Enrollment Request';
+            }
+        }
+
+        function selectParentPlan(planValue, enableConcession) {
+            var planSelect = document.getElementById('parentPlan');
+            var concessionCheck = document.getElementById('needFinancialHelp');
+            planSelect.value = planValue;
+            concessionCheck.checked = Boolean(enableConcession);
+            updateParentFeeSummary();
+            var formBox = document.getElementById('parent-form-box');
+            formBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(function () {
+                document.getElementById('parentName').focus({ preventScroll: true });
+            }, 500);
+        }
+
+        function selectFinancialHelp() {
+            var concessionCheck = document.getElementById('needFinancialHelp');
+            concessionCheck.checked = true;
+            updateParentFeeSummary();
+            var formBox = document.getElementById('parent-form-box');
+            formBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(function () {
+                document.getElementById('parentName').focus({ preventScroll: true });
+            }, 500);
+        }
+
+        // Initialize summary on load
+        updateParentFeeSummary();
+    </script>
 
 </body>
 </html>
